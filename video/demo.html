@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#141c2b}canvas{display:block}</style>
+<canvas width="540" height="960"></canvas>
+<script>
+  // A dot that crosses the screen in exactly 3 seconds: any dropped frame would be visible.
+  const ctx = document.querySelector('canvas').getContext('2d');
+  requestAnimationFrame(function draw(t) {
+    ctx.fillStyle = '#141c2b';
+    ctx.fillRect(0, 0, 540, 960);
+    ctx.fillStyle = '#f2c14e';
+    ctx.beginPath();
+    ctx.arc(540 * ((t % 3000) / 3000), 480 + 120 * Math.sin(t / 250), 28, 0, 7);
+    ctx.fill();
+    ctx.font = '32px sans-serif';
+    ctx.fillText((t / 1000).toFixed(2) + ' s', 24, 60);
+    requestAnimationFrame(draw);
+  });
+</script>
