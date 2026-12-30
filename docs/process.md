@@ -18,6 +18,10 @@
 4. **Three levels of checking.** Automatic checks, whole games between computer players, then a real phone.
 5. **Stop.** Nothing public happens without explicit approval.
 
+## More than one agent
+
+Most work is done by a single agent. For a review of the published game I used three workers and a coordinator: [how it was set up and what it found](multi-agent.md).
+
 ## Memory
 
 An agent does not remember earlier sessions by itself. Two files make up for it:

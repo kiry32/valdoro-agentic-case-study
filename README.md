@@ -49,6 +49,7 @@ Blue and red are the two players. Rotate a map by half a turn and it is identica
 
 - [Architecture](docs/architecture.md): why the simulation is deterministic, and what that makes possible
 - [Process](docs/process.md): who decides what, and the rules the agent follows
+- [Multi-agent review](docs/multi-agent.md): two reviewers, one verifier told to prove them wrong, 11 findings
 - [Build and release](docs/release.md): from source code to both stores
 - [Promo videos](docs/video.md): how the game is filmed and edited by scripts
 - [A real case](docs/case-defenders.md): the soldiers that would not defend
@@ -63,10 +64,13 @@ Measured on 30 December 2026.
 | Automatic checks in the game, all passing | 117 | no, closed source |
 | Tests in this repository | 14 | yes, `npm test` |
 | Maps verified by those tests | 720 | yes, `npm test` |
-| Versions 1.1.0 public on both stores | yes | yes, store pages |
+| Defects found by the multi-agent review | 11: 7 confirmed, 4 in part | method and briefs, yes |
+| Version 1.1.0 public on both stores | yes | yes, store pages |
 
 ## Limits
 
+- This is applied work *with* an AI model. It does not involve training or modifying models, and is not AI research.
+- The multi-agent review is a single run, with no single-agent comparison. The defects it found are not fixed yet.
 - The checks say whether the game *works*, not whether it is *fun*. People still have to play it.
 - Performance was measured on a single Android phone.
 - The first iPhone version was sent back by Apple, which asked for more information and a video from a real device. I recorded it.

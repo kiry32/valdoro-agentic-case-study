@@ -41,10 +41,12 @@ node tools/draw-map.ts river medium 7 # disegna una mappa nella cartella out/
 
 ## Approfondimenti (in inglese)
 
-[Architettura](docs/architecture.md) · [Processo](docs/process.md) · [Build e pubblicazione](docs/release.md) · [Video promozionali](docs/video.md) · [Un caso reale](docs/case-defenders.md)
+[Architettura](docs/architecture.md) · [Processo](docs/process.md) · [Revisione con più agenti](docs/multi-agent.md) · [Build e pubblicazione](docs/release.md) · [Video promozionali](docs/video.md) · [Un caso reale](docs/case-defenders.md)
 
 ## Limiti
 
+- È un lavoro applicato *con* un modello di AI: non comprende l'addestramento o la modifica di modelli e non è ricerca.
+- La revisione con più agenti è una sola prova, senza confronto con un agente singolo. Gli 11 difetti trovati (7 confermati, 4 in parte) non sono ancora corretti.
 - I controlli dicono se il gioco *funziona*, non se è *divertente*: serve ancora qualcuno che ci giochi.
 - Le prestazioni sono state misurate su un solo telefono Android.
 - La prima versione iPhone è stata rimandata indietro da Apple, che chiedeva più informazioni e un video da un dispositivo vero. L'ho registrato io.
