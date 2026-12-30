@@ -31,7 +31,7 @@ The briefs are in [agent-briefs.md](agent-briefs.md).
 
 ## Results
 
-11 findings: **7 confirmed as written, 4 confirmed only in part, 0 refuted.**
+11 findings: **7 confirmed (some with corrections), 4 confirmed only in part, 0 refuted.**
 
 | # | Defect | Found by | Verdict | What the verifier changed |
 |---|---|---|---|---|
