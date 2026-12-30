@@ -10,6 +10,12 @@ Questo archivio racconta **come funziona**, con un pezzo vero del gioco che puoi
 
 **Per giocare:** [App Store](https://apps.apple.com/it/app/valdoro/id6847330506) · [Google Play](https://play.google.com/store/apps/details?id=app.valdoro.game)
 
+## Come funziona
+
+![Come funziona: i miei obiettivi vanno all'agente principale, che pianifica e scrive codice e test; per la revisione del 30 dicembre si sono aggiunti due revisori e un verificatore; poi test, partite simulate e telefono vero; io approvo; l'agente crea le build e le invia; i feedback dei giocatori fanno ripartire il giro](media/process-it.svg)
+
+**Io decido all'inizio e alla fine, l'agente fa il lavoro in mezzo.** Fisso l'obiettivo e niente esce senza il mio sì. Di solito fa tutto un solo agente; per la [revisione del 30 dicembre](docs/multi-agent.md) ho aggiunto due revisori e un verificatore con il compito di smentirli.
+
 ## Una versione, dall'inizio alla fine
 
 Il 28 dicembre 2026 i giocatori mi hanno detto due cose: i soldati non difendevano gli edifici sotto attacco e le mappe erano sempre uguali.
@@ -46,7 +52,7 @@ node tools/draw-map.ts river medium 7 # disegna una mappa nella cartella out/
 ## Limiti
 
 - È un lavoro applicato *con* un modello di AI: non comprende l'addestramento o la modifica di modelli e non è ricerca.
-- La revisione con più agenti è una sola prova, senza confronto con un agente singolo. Gli 11 difetti trovati (7 confermati, 4 in parte) non sono ancora corretti.
+- La revisione con più agenti è una sola prova, senza confronto con un agente singolo. Gli 11 difetti trovati (7 confermati, 4 in parte) sono corretti nella versione 1.1.1, non ancora pubblicata.
 - I controlli dicono se il gioco *funziona*, non se è *divertente*: serve ancora qualcuno che ci giochi.
 - Le prestazioni sono state misurate su un solo telefono Android.
 - La prima versione iPhone è stata rimandata indietro da Apple, che chiedeva più informazioni e un video da un dispositivo vero. L'ho registrato io.

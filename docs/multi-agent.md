@@ -51,7 +51,12 @@ The coordinator then checked again: it reproduced 2 and 3 with its own script an
 
 All of this got past 117 passing checks and the simulated games. In defect 4, the existing test used a wall ring so small that soldiers found the target again by sight.
 
-**Status on 30 December 2026:** found and verified, not yet fixed.
+**Status on 30 December 2026:** all 11 addressed in version 1.1.1, which is ready but not released yet.
+
+- **1 to 6:** ten new checks in the game's test suite. Nine fail on the old code and pass on the new one; the tenth, Hard with closed walls, already passed.
+- **7 to 10:** confirmed by running the verifier's interface scripts again on the new code.
+- **11:** the missing safeguard was added, but not yet heard on a phone.
+- 30 simulated campaign chapters gave the same wins and losses before and after, so the campaign has not become harder in those runs.
 
 ## Cost
 

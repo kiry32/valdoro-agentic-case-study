@@ -10,6 +10,12 @@ This repository documents **how that works**, with a real piece of the game you 
 
 **Play it (Italian only):** [App Store](https://apps.apple.com/it/app/valdoro/id6847330506) · [Google Play](https://play.google.com/store/apps/details?id=app.valdoro.game) (Italy)
 
+## How it works
+
+![How it works: my goals go to the main agent, which plans and writes code and tests; for the 30 December review two reviewers and a verifier were added; then tests, simulated games and a real phone; I approve; the agent builds and submits; player feedback starts the loop again](media/process-en.svg)
+
+**I decide at both ends, the agent does the work in between.** I set the goal and nothing goes out without my yes. Normally one agent does everything; for the [review of 30 December](docs/multi-agent.md) I added two reviewers and a verifier whose job was to prove them wrong.
+
 ## One release, start to finish
 
 On 28 December 2026 players told me two things: soldiers did not defend buildings under attack, and maps were always the same.
@@ -61,7 +67,7 @@ Measured on 30 December 2026.
 | | | Can you check it here? |
 |---|---|---|
 | Lines of TypeScript and scripts in the game | about 8,600 | no, closed source |
-| Automatic checks in the game, all passing | 117 | no, closed source |
+| Automatic checks in the game (version 1.1.0), all passing | 117 | no, closed source |
 | Tests in this repository | 14 | yes, `npm test` |
 | Maps verified by those tests | 720 | yes, `npm test` |
 | Defects found by the multi-agent review | 11: 7 confirmed, 4 in part | method and briefs, yes |
@@ -70,7 +76,7 @@ Measured on 30 December 2026.
 ## Limits
 
 - This is applied work *with* an AI model. It does not involve training or modifying models, and is not AI research.
-- The multi-agent review is a single run, with no single-agent comparison. The defects it found are not fixed yet.
+- The multi-agent review is a single run, with no single-agent comparison. The fixes are ready in version 1.1.1, which is not released yet.
 - The checks say whether the game *works*, not whether it is *fun*. People still have to play it.
 - Performance was measured on a single Android phone.
 - The first iPhone version was sent back by Apple, which asked for more information and a video from a real device. I recorded it.
