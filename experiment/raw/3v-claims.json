@@ -1,0 +1,100 @@
+[
+ {
+  "id": "C1",
+  "file": "src/game/profile.ts",
+  "function": "record",
+  "behaviour": "The run of consecutive days goes back to 1 every day, even if the player also played the day before.",
+  "conditions": "Play one match a day on two consecutive days."
+ },
+ {
+  "id": "C2",
+  "file": "src/game/session.ts",
+  "function": "saveNow",
+  "behaviour": "After winning a mission the home screen offers \"Riprendi\" for that finished mission. Resuming shows victory again and grants experience and another win each time. After a defeat, the offered match is instantly lost again.",
+  "conditions": "Finish any campaign or tutorial mission and send the app to the background (or close it) while the result window is open, then use Riprendi. Repeatable."
+ },
+ {
+  "id": "C3",
+  "file": "src/sim/world.ts",
+  "function": "World.load",
+  "behaviour": "After resuming a saved campaign mission, destroying the enemy town centre while another objective is still open stops the whole simulation: units stand still, orders are ignored, neither victory nor defeat ever appears. In the same resumed mission a Great Cathedral held for 8 minutes would also end the simulation, against the mission rules.",
+  "conditions": "Chapter 4 (abbey not built yet) or chapter 5 (castle still standing): save and exit (or have the app closed), resume from the menu, then destroy the enemy town centre first."
+ },
+ {
+  "id": "C4",
+  "file": "src/sim/world.ts",
+  "function": "World.apply (research) / updateBuilding",
+  "behaviour": "The full cost is charged twice, the effect is applied once, and the second research vanishes on completion without refund or message.",
+  "conditions": "Own two buildings of the same kind (e.g. two lumber camps or mills), start an upgrade in one and, before it finishes, start it in the other: the second panel still offers it."
+ },
+ {
+  "id": "C5",
+  "file": "src/sim/world.ts",
+  "function": "apply, case 'cancel'",
+  "behaviour": "Cancelling a queued technology does not give its cost back: only queued units are refunded.",
+  "conditions": "Queue a technology in a building, then cancel it before it is finished."
+ },
+ {
+  "id": "C6",
+  "file": "src/game/missions.ts",
+  "function": "objectives of chapter 5",
+  "behaviour": "Chapter 5 cannot be won without reaching Age IV, although the objective is shown as optional.",
+  "conditions": "Destroy the fortress and the enemy town centre while still in Age III."
+ },
+ {
+  "id": "C7",
+  "file": "src/sim/world.ts",
+  "function": "World.apply (demolish)",
+  "behaviour": "The button promises a refund, but stone is lost: 50 for a tower, 350 for a castle, 8 per wall section, 1000 for the wonder. Wood, food and gold are returned.",
+  "conditions": "Place a tower, wall, castle or wonder and cancel it before it is finished."
+ },
+ {
+  "id": "C8",
+  "file": "src/main.ts",
+  "function": "begin",
+  "behaviour": "A gold medal turns into bronze after winning the same chapter again on Easy; the better result is lost permanently.",
+  "conditions": "Win a chapter on Difficult, then win it again on Easy or Normal."
+ },
+ {
+  "id": "C9",
+  "file": "src/sim/world.ts",
+  "function": "World.kill",
+  "behaviour": "The population limit drops by 10 although the house never added anything (10 becomes 0 with only the town centre). The loss is permanent, and training stops until extra houses are built.",
+  "conditions": "Place a house and cancel it before it is finished, or have the enemy destroy the site. The computer opponent suffers it too."
+ },
+ {
+  "id": "C10",
+  "file": "src/sim/ai.ts",
+  "function": "memory / remember",
+  "behaviour": "After resuming a saved game the computer opponent forgets how large its attack wave had become and starts again from the initial size.",
+  "conditions": "Play a skirmish past the first attacks, save, resume."
+ },
+ {
+  "id": "C11",
+  "file": "src/sim/world.ts",
+  "function": "World.formation / apply (move)",
+  "behaviour": "The group sets off but one or more soldiers do not move at all, with no message, although the tapped point is reachable by everyone.",
+  "conditions": "Move a group to a point near woods, ore or water where a free tile is enclosed."
+ },
+ {
+  "id": "C12",
+  "file": "src/game/session.ts",
+  "function": "startSession",
+  "behaviour": "Kills, razed buildings, losses and trained units from before the resume disappear from the final summary, experience, daily challenges and profile. Feats are affected too: \"Flagello\" can be missed and \"Senza un graffio\" can be given despite earlier losses.",
+  "conditions": "Play, save and exit (or have the app closed), resume and finish the match."
+ },
+ {
+  "id": "C13",
+  "file": "src/sim/world.ts",
+  "function": "World.farmFree",
+  "behaviour": "The farm lies unused, but any other villager sent to it is turned away to another food source, or stays idle if there is none nearby. It lasts as long as the former farmer keeps gathering anything.",
+  "conditions": "Move a farmer to wood, gold or stone, then assign another villager to that farm."
+ },
+ {
+  "id": "C14",
+  "file": "src/game/profile.ts",
+  "function": "record",
+  "behaviour": "A daily challenge already marked as done gives its full experience again at the end of every later match that day, including lost matches.",
+  "conditions": "Complete any daily challenge, then finish another match on the same day."
+ }
+]

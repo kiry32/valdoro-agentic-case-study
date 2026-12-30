@@ -1,0 +1,122 @@
+[
+  {
+    "id": "F1",
+    "title": "Resumed missions freeze forever when the enemy Town Centre falls before the other objectives",
+    "file": "src/sim/world.ts",
+    "function": "World.load",
+    "behaviour": "After resuming a saved mission, destroying the enemy Town Centre freezes the whole simulation (units, buildings, commands). If another required objective is still open, the chapter can be neither won nor lost, and it is no longer saved. A Wonder standing 8 minutes freezes a resumed mission in the same way.",
+    "conditions": "Chapter 4 or 5: save and exit (or close the app), resume, destroy the enemy Town Centre before building the Abbey (c4) or before razing the castle (c5).",
+    "cause": "save() writes autoWin but load() never restores it, so it returns to the default true. kill() then sets world.winner, and step()/apply() stop doing anything, while the session only checks mission objectives.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 99
+  },
+  {
+    "id": "F2",
+    "title": "Daily challenges pay their XP again after every match once completed",
+    "file": "src/game/profile.ts",
+    "function": "record",
+    "behaviour": "A completed daily challenge gives its XP again at the end of every later match that day, even matches that add nothing to it.",
+    "conditions": "Complete any daily challenge, then finish another match the same day.",
+    "cause": "The loop only tests progress >= goal; it never checks daily.done[i] before awarding.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "F3",
+    "title": "A finished mission is saved again and can be resumed for a second victory and second rewards",
+    "file": "src/game/session.ts",
+    "function": "startSession / saveNow",
+    "behaviour": "After the end of a mission the menu still offers \"Riprendi\" for the finished game. Resuming ends it again at once and records another match with XP, win count and challenge progress; repeatable. A lost mission likewise resumes straight into defeat.",
+    "conditions": "Win or lose a mission, then send the app to background or close it while the result window is open; reopen and press Riprendi.",
+    "cause": "finish() clears the save, but saveNow() (visibilitychange/pagehide) only checks world.winner >= 0, not `ended`. Missions have autoWin=false, so winner stays -1.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 96
+  },
+  {
+    "id": "F4",
+    "title": "Losing or cancelling an unfinished house lowers the population limit by 10",
+    "file": "src/sim/world.ts",
+    "function": "World.kill",
+    "behaviour": "The population limit drops by 10 although the house never added anything; it can reach 0, blocking all training. The loss is permanent.",
+    "conditions": "Cancel a house under construction, or let the enemy destroy it before it is finished. Computer players suffer it too.",
+    "cause": "kill() always subtracts BUILDINGS[kind].pop; the limit is only added in complete(). discard() has the missing done() check.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 99
+  },
+  {
+    "id": "F5",
+    "title": "Replaying a chapter at a lower level overwrites a better medal",
+    "file": "src/main.ts",
+    "function": "begin / progress",
+    "behaviour": "A gold or silver medal becomes bronze or silver after winning the same chapter at an easier level.",
+    "conditions": "Win a campaign chapter on Difficile, then win it again on Facile.",
+    "cause": "store.set(\"medal.\"+id, level+1) writes unconditionally; the comment just above says the best one is kept, but there is no Math.max with the stored value.",
+    "evidence": "reading",
+    "severity": "medium",
+    "confidence": 97
+  },
+  {
+    "id": "F6",
+    "title": "A farm stays \"occupied\" after its farmer is moved to another resource",
+    "file": "src/sim/world.ts",
+    "function": "World.farmFree",
+    "behaviour": "A free farm refuses new villagers: the villager sent there goes to other food or stays idle. The farm is unusable while its old farmer keeps gathering anything else.",
+    "conditions": "Send a farmer to wood, gold or another farm, then send a different villager to the empty farm.",
+    "cause": "farmFree() only checks that farm.worker has a task of type \"gather\", not that the task targets this farm, and farm.worker is not cleared when the farmer leaves.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 94
+  },
+  {
+    "id": "F7",
+    "title": "Cancelling a construction does not refund stone",
+    "file": "src/sim/world.ts",
+    "function": "World.apply, case 'demolish'",
+    "behaviour": "The button promises a refund, but stone is lost: 50 for a tower, 350 for a castle, 1000 for the Wonder, 8 per wall section.",
+    "conditions": "Place a tower, wall, castle or Wonder and cancel it before completion.",
+    "cause": "The refund loop lists only ['food','wood','gold'] and omits 'stone'.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 98
+  },
+  {
+    "id": "F8",
+    "title": "End-of-match counters restart from zero after resuming a save",
+    "file": "src/game/session.ts",
+    "function": "startSession",
+    "behaviour": "Kills, razed buildings, losses and trained units from before the save disappear from the final summary, XP, daily challenges and feats. Losses are forgotten too, so \"Senza un graffio\" can be granted wrongly.",
+    "conditions": "Play a while, save and exit (or close the app), resume and finish the match.",
+    "cause": "tally is written in SavedGame but always initialised to zeros; resume.tally is never read.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 97
+  },
+  {
+    "id": "F9",
+    "title": "The same upgrade can be bought twice, wasting the second payment",
+    "file": "src/sim/world.ts",
+    "function": "World.apply, case 'research'",
+    "behaviour": "The full cost is charged twice; the second research occupies the building and ends with no effect and no refund.",
+    "conditions": "Own two buildings of the same type (for example two lumber camps), start an upgrade in one and start the same one in the other before the first ends; the button is still offered there.",
+    "cause": "Only p.techs (completed) is checked, not the queues of the player's buildings, although the denial text says \"Già ricercato o in corso\". updateBuilding() silently drops the duplicate.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 92
+  },
+  {
+    "id": "F10",
+    "title": "The final Town Centre is sometimes missing from the razed-buildings count",
+    "file": "src/game/session.ts",
+    "function": "finish / updateHud",
+    "behaviour": "The victory summary, combat XP and razed-buildings challenge count one building fewer.",
+    "conditions": "The enemy Town Centre falls on a tick where the end of the match is checked (about one win in five at 1x speed).",
+    "cause": "checkEnd()/finish() run right after step(), before updateHud() has turned that step's death events into tally.razed.",
+    "evidence": "reproduced",
+    "severity": "low",
+    "confidence": 75
+  }
+]

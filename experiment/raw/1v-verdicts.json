@@ -1,0 +1,107 @@
+[
+ {
+  "id": "C1",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "checkEnd uses objDone[i] || o.optional, and the Age IV objective is optional: with fortress and enemy town centre destroyed in Age III, the same win condition evaluated to true.",
+  "severity": "none"
+ },
+ {
+  "id": "C2",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "farm.worker is never cleared and farmFree only checks that the old worker is gathering anything: with A on wood, B sent to the farm went to berries, and stood idle once no other food was nearby.",
+  "severity": "medium"
+ },
+ {
+  "id": "C3",
+  "verdict": "confirmed",
+  "evidence": "reading",
+  "reason": "finish() clears the save, but the visibilitychange/pagehide listeners stay active until a button is pressed and saveNow does not check `ended`; missions keep world.winner at -1, so the finished mission is saved again with its objectives done, and resuming reaches finish() and record() again. Not run in a browser; tutorial replays give XP but do not count as wins.",
+  "severity": "high"
+ },
+ {
+  "id": "C4",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "The demolish refund loop lists only food, wood and gold although the button says 'rimborso': cancelling lost 50 stone (tower), 8 (wall), 350 (castle) and 1000 (Wonder).",
+  "severity": "medium"
+ },
+ {
+  "id": "C5",
+  "verdict": "partly",
+  "evidence": "reading",
+  "reason": "tally is saved but never restored, so kills, razed, lost and trained restart at zero on resume, affecting combat XP, related quests and feats, and allowing a wrong 'Senza un graffio'. The scope is overstated: time, gathered resources, technologies and age live in the world save and stay correct.",
+  "severity": "medium"
+ },
+ {
+  "id": "C6",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "The wave size is part of memory(), is written by saveNow and restored by remember(): after a JSON round trip it stayed at 8 (initial value 4).",
+  "severity": "none"
+ },
+ {
+  "id": "C7",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "World.load never restores autoWin (saved, but it defaults to true): on resumed chapters 5 and 4 killing the enemy town centre set winner=0; in chapter 5 units then ignored orders and the mission was not won, and saveNow returns when winner>=0. A finished Wonder also set the winner in a resumed mission, which freezes it rather than showing an end screen.",
+  "severity": "high"
+ },
+ {
+  "id": "C8",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "formation() picks free tiles without checking they can be reached, and a failed path just clears the task with no event: on generated medium maps 2-6% of 6-unit orders (1.3% on river) and 11-32% of 20-unit orders to reachable points left at least one unit behind, worst in forest. Single-unit orders never failed.",
+  "severity": "medium"
+ },
+ {
+  "id": "C9",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "source() skips any farm whose recorded worker is still alive, even if he moved to another resource. In 24 simulated 25-minute games (AI attacks disabled, soldiers removed periodically) 53-61% of farms were empty while food was under 160, against 20-34% with the check fixed, which also trained about 7-9% more soldiers; the extent varies a lot by map.",
+  "severity": "medium"
+ },
+ {
+  "id": "C10",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "research only checks completed technologies and the panel hides only those queued in the same building: a second blacksmith charged the full cost again, the bonus was applied once and nothing was refunded.",
+  "severity": "medium"
+ },
+ {
+  "id": "C11",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "The streak grows when the day difference is 1: playing daily gave 1,2,3,4,5 with no reset over 400 simulated days (Central European time).",
+  "severity": "none"
+ },
+ {
+  "id": "C12",
+  "verdict": "confirmed",
+  "evidence": "reading",
+  "reason": "progress() writes the medal as level+1 with a plain store.set and no comparison with the stored value, despite the comment saying the best is kept: Facile overwrites gold with bronze, Normale with silver.",
+  "severity": "medium"
+ },
+ {
+  "id": "C13",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "The cancel case refunds TECHS[job.tech].cost: cancelling a queued technology returned gold and food to their exact earlier values.",
+  "severity": "none"
+ },
+ {
+  "id": "C14",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "record() adds quest XP whenever progress >= goal without checking done: a later loss with zero stats the same day paid all three completed quests again (+190 XP) and listed them.",
+  "severity": "high"
+ },
+ {
+  "id": "C15",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "kill() subtracts the building's population even if it was never completed: cancelling a house site turned 7/10 into 7/0 and a queued villager never came out. Destruction by enemies uses the same kill().",
+  "severity": "high"
+ }
+]

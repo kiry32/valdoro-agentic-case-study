@@ -1,0 +1,6 @@
+[
+ {"file":"src/sim/world.ts","function":"apply, case 'cancel'","behaviour":"Cancelling a queued technology does not give its cost back: only queued units are refunded.","conditions":"Queue a technology in a building, then cancel it before it is finished."},
+ {"file":"src/sim/ai.ts","function":"memory / remember","behaviour":"After resuming a saved game the computer opponent forgets how large its attack wave had become and starts again from the initial size.","conditions":"Play a skirmish past the first attacks, save, resume."},
+ {"file":"src/game/profile.ts","function":"record","behaviour":"The run of consecutive days goes back to 1 every day, even if the player also played the day before.","conditions":"Play one match a day on two consecutive days."},
+ {"file":"src/game/missions.ts","function":"objectives of chapter 5","behaviour":"Chapter 5 cannot be won without reaching Age IV, although the objective is shown as optional.","conditions":"Destroy the fortress and the enemy town centre while still in Age III."}
+]

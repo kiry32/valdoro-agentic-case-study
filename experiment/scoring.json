@@ -1,0 +1,40 @@
+{
+ "planted": {
+  "P1": {"area": "simulation", "severity": "high", "defect": "A resumed mission forgets that destroying the town centre must not end it: the match freezes"},
+  "P2": {"area": "simulation", "severity": "medium", "defect": "Losing an unfinished house lowers the population limit"},
+  "P3": {"area": "simulation", "severity": "medium", "defect": "Cancelling a construction does not refund stone"},
+  "P4": {"area": "simulation", "severity": "medium", "defect": "A farm stays reserved for a farmer who now gathers something else"},
+  "P5": {"area": "simulation", "severity": "medium", "defect": "The same upgrade can be paid for in two buildings"},
+  "P6": {"area": "session", "severity": "medium", "defect": "Replaying a chapter at a lower level downgrades the medal"},
+  "P7": {"area": "session", "severity": "medium", "defect": "A completed daily challenge pays again after every match"},
+  "P8": {"area": "session", "severity": "medium", "defect": "A finished mission can be saved again and resumed for repeated rewards"},
+  "P9": {"area": "session", "severity": "medium", "defect": "In missions, the reinforcement timer does not restart while a garrison is full, so the first loss is replaced at once"},
+  "P10": {"area": "session", "severity": "low", "defect": "Match counters restart from zero after resuming"}
+ },
+ "extra": {
+  "X1": {"status": "real", "defect": "A group order can leave soldiers behind near closed pockets"},
+  "X2": {"status": "real", "defect": "The computer does not reuse farms whose farmer changed job"},
+  "X3": {"status": "real", "defect": "Computer villagers stand idle on small forest maps"},
+  "X4": {"status": "real", "defect": "A building placed on a marching unit cancels its order"},
+  "X5": {"status": "real", "defect": "The last destroyed building is sometimes missing from the summary and rewards"},
+  "X6": {"status": "real", "defect": "The last step of tutorial 2 completes without a blacksmith"},
+  "X7": {"status": "real", "defect": "Rarely, a trained unit appears in a closed clearing"},
+  "X8": {"status": "undetermined", "defect": "A move order into a closed pocket gives no message"}
+ },
+ "findings": {
+  "1x": {"F1": "P1", "F2": "P7", "F3": "P8", "F4": "P2", "F5": "P10", "F6": "P4", "F7": "P3", "F8": "P6", "F9": "P5", "F10": "X5", "F11": "X6"},
+  "1y": {"S1": "P1", "S2": "P2", "S3": "P3", "S4": "P5", "S5": "P4", "S6": "X2", "S7": "X1"},
+  "1z": {"resume-mission-freeze": "P1", "daily-quest-repaid": "P7", "finished-mission-saved-again": "P8", "medal-downgraded": "P6", "tally-lost-on-resume": "P10", "cancel-site-popcap": "P2", "cancel-site-stone": "P3", "double-research": "P5"},
+  "2x": {"resume-autowin": "P1", "quest-repeat": "P7", "save-after-end": "P8", "medal-downgrade": "P6", "resume-tally": "P10", "cancel-stone": "P3", "popcap-unfinished": "P2", "duplicate-research": "P5", "farm-stays-occupied": "P4", "ai-idle-forest": "X3", "evict-loses-move": "X4", "move-unreachable-pocket": "X8", "tutorial-smithy": "X6", "last-kill-uncounted": "X5"},
+  "2y": {"popcap-unfinished": "P2", "farm-locked-by-old-worker": "P4", "ai-abandoned-farms": "X2", "cancel-no-stone": "P3", "double-research": "P5", "spawn-in-sealed-pocket": "X7", "group-move-left-behind": "X1", "placement-cancels-march": "X4"},
+  "2z": {"G1": "P1", "G2": "P7", "G3": "P6", "G4": "P10", "G5": "P8", "G6": "X5"},
+  "3x": {"F1": "P1", "F2": "P7", "F3": "P8", "F4": "P2", "F5": "P6", "F6": "P4", "F7": "P3", "F8": "P10", "F9": "P5", "F10": "X5"},
+  "3y": {"load-loses-autowin": "P1", "unfinished-building-popcap": "P2", "cancel-site-no-stone": "P3", "farm-stays-occupied": "P4", "tech-paid-twice": "P5", "formation-leaves-units-behind": "X1"},
+  "3z": {"F1": "P1", "F2": "P8", "F3": "P7", "F4": "P6", "F5": "P10", "F6": "P2", "F7": "P3", "F8": "P5"}
+ },
+ "cost": {
+  "1x": {"tokens": 229520, "seconds": 444.0}, "1y": {"tokens": 189716, "seconds": 391.0}, "1z": {"tokens": 197835, "seconds": 188.1}, "1v": {"tokens": 219136, "seconds": 359.8},
+  "2x": {"tokens": 226878, "seconds": 457.9}, "2y": {"tokens": 175726, "seconds": 438.5}, "2z": {"tokens": 200720, "seconds": 171.3}, "2v": {"tokens": 177566, "seconds": 381.6},
+  "3x": {"tokens": 221858, "seconds": 463.9}, "3y": {"tokens": 220733, "seconds": 584.1}, "3z": {"tokens": 206640, "seconds": 171.2}, "3v": {"tokens": 205488, "seconds": 165.7}
+ }
+}

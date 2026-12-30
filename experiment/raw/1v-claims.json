@@ -1,0 +1,107 @@
+[
+ {
+  "id": "C1",
+  "file": "src/game/missions.ts",
+  "function": "objectives of chapter 5",
+  "behaviour": "Chapter 5 cannot be won without reaching Age IV, although the objective is shown as optional.",
+  "conditions": "Destroy the fortress and the enemy town centre while still in Age III."
+ },
+ {
+  "id": "C2",
+  "file": "src/sim/world.ts",
+  "function": "farmFree",
+  "behaviour": "After moving a farmer to wood or gold, a new villager sent to the empty farm refuses it: he goes to another food source, or stands idle if there is none nearby.",
+  "conditions": "Villager A works a farm; order A to chop wood; order villager B to the farm while A is still gathering."
+ },
+ {
+  "id": "C3",
+  "file": "src/game/session.ts",
+  "function": "saveNow",
+  "behaviour": "The home menu offers Riprendi for a mission already won or lost. Resuming ends it again at once and records another match: more XP, wins and quest progress (or another defeat).",
+  "conditions": "Finish any campaign or tutorial mission, then switch app, lock the phone or close the app while the end window is open; reopen and press Riprendi."
+ },
+ {
+  "id": "C4",
+  "file": "src/sim/world.ts",
+  "function": "apply (demolish)",
+  "behaviour": "The button promises a refund, but stone is lost: 50 for a tower, 350 for a castle, 8 per wall segment, 1000 for the Wonder.",
+  "conditions": "Place a tower, wall, castle or Wonder and cancel it before completion."
+ },
+ {
+  "id": "C5",
+  "file": "src/game/session.ts",
+  "function": "startSession",
+  "behaviour": "The end summary, profile totals, combat XP, daily quests and feats count only what happened after the last resume. Conversely, losses before the save are forgotten, so \"Senza un graffio\" can be awarded wrongly.",
+  "conditions": "Play a skirmish or mission, save and exit (or close the app), resume and finish."
+ },
+ {
+  "id": "C6",
+  "file": "src/sim/ai.ts",
+  "function": "memory / remember",
+  "behaviour": "After resuming a saved game the computer opponent forgets how large its attack wave had become and starts again from the initial size.",
+  "conditions": "Play a skirmish past the first attacks, save, resume."
+ },
+ {
+  "id": "C7",
+  "file": "src/sim/world.ts",
+  "function": "World.load",
+  "behaviour": "After resuming a saved mission, destroying the enemy town centre while another objective is still open freezes the battle: no unit moves, orders are ignored, no victory or defeat arrives, and saving stops. A Wonder also wrongly ends a resumed mission.",
+  "conditions": "Chapter 5: save and exit, resume, destroy the duke's town centre before the Rocca. Chapter 4: same, destroying Ottone's town centre before finishing the Abbey."
+ },
+ {
+  "id": "C8",
+  "file": "src/sim/world.ts",
+  "function": "apply (move) / formation / freeTilesNear",
+  "behaviour": "Ordering a group to a reachable point leaves one or more units standing at the start, without any message.",
+  "conditions": "Move a group near dense trees or other obstacles."
+ },
+ {
+  "id": "C9",
+  "file": "src/sim/ai.ts",
+  "function": "SimpleAI.update (source)",
+  "behaviour": "From mid-game the computer leaves most of its farms empty while short of food, so it trains fewer soldiers.",
+  "conditions": "Skirmish against the computer lasting beyond about 10 minutes, once it has moved farmers to another resource."
+ },
+ {
+  "id": "C10",
+  "file": "src/sim/world.ts",
+  "function": "apply (research) / updateBuilding",
+  "behaviour": "The second building accepts and charges for an upgrade already being researched elsewhere. When it finishes, nothing is gained and nothing is refunded.",
+  "conditions": "Own two blacksmiths (or two mills, lumber camps, mining camps, markets), and start the same upgrade in the second while the first is still researching it."
+ },
+ {
+  "id": "C11",
+  "file": "src/game/profile.ts",
+  "function": "record",
+  "behaviour": "The run of consecutive days goes back to 1 every day, even if the player also played the day before.",
+  "conditions": "Play one match a day on two consecutive days."
+ },
+ {
+  "id": "C12",
+  "file": "src/main.ts",
+  "function": "begin",
+  "behaviour": "A gold medal becomes bronze after winning the same chapter again on Facile.",
+  "conditions": "Win a campaign chapter on Difficile, then win it again on Normale or Facile."
+ },
+ {
+  "id": "C13",
+  "file": "src/sim/world.ts",
+  "function": "apply, case 'cancel'",
+  "behaviour": "Cancelling a queued technology does not give its cost back: only queued units are refunded.",
+  "conditions": "Queue a technology in a building, then cancel it before it is finished."
+ },
+ {
+  "id": "C14",
+  "file": "src/game/profile.ts",
+  "function": "record",
+  "behaviour": "Once a daily quest is complete, every later match the same day awards its XP again and lists it again in the summary.",
+  "conditions": "Complete any daily quest, then finish more matches the same day; even a loss pays it again."
+ },
+ {
+  "id": "C15",
+  "file": "src/sim/world.ts",
+  "function": "kill",
+  "behaviour": "Cancelling a house under construction (or having it destroyed) permanently removes 10 from the population limit although it was never added: 7/10 becomes 7/0, and training stays blocked until extra houses are built.",
+  "conditions": "Place a house, then press Annulla before it is finished, or let enemies destroy the site."
+ }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "popcap-unfinished",
+    "title": "Losing or cancelling an unfinished house permanently removes 10 population cap",
+    "file": "src/sim/world.ts",
+    "function": "kill",
+    "behaviour": "The population cap drops by 10 for a house that never added anything, for the rest of the match. Reproduced: cap 10 -> 0 both when the site is cancelled and when an enemy razes it; afterwards the Town Centre can no longer produce a villager.",
+    "conditions": "Place a house, then cancel the site before it is finished, or let enemies destroy it while under construction. Repeatable: -10 each time. Hits the computer player too.",
+    "cause": "kill() subtracts BUILDINGS[kind].pop for every building, while the cap is only added in complete(). discard() correctly checks done(e), kill() does not.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 99
+  },
+  {
+    "id": "farm-locked-by-old-worker",
+    "title": "A farm stays locked by its former farmer after he is moved to another resource",
+    "file": "src/sim/world.ts",
+    "function": "farmFree",
+    "behaviour": "A villager sent to the empty farm refuses: he goes to other food or stands idle. The farm stays unused as long as the old farmer keeps gathering anything. Reproduced: second villager idle for 60 s beside an empty farm; accepted as soon as the first one is stopped.",
+    "conditions": "Farmer on a farm; order him to a tree or gold; send another villager to that farm (also by rally point).",
+    "cause": "farmFree() treats the farm as occupied when farm.worker has any gather task, without checking that task.target is this farm; startGather/retarget never release the old farm.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "ai-abandoned-farms",
+    "title": "The computer never reuses farms whose farmer moved to other work, and starves with empty fields",
+    "file": "src/sim/ai.ts",
+    "function": "update (source)",
+    "behaviour": "In long matches the computer leaves many of its farms empty while its food is near zero, so it stops growing and training. Reproduced on forest medium seed 1 (hard vs normal, 20 min): 10 of the normal AI's 14 farms unused, for 142 to 751 s, with 17 food; on plains seed 1, 2 of 13 unused with 25 food.",
+    "conditions": "Long skirmish in which the computer shifts farmers to wood/gold, or its farmers retarget to other food.",
+    "cause": "source() skips a farm whenever e.worker still exists as an entity, whatever that villager is doing. Even with that relaxed, World.farmFree has the related fault described in farm-locked-by-old-worker.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 90
+  },
+  {
+    "id": "cancel-no-stone",
+    "title": "Cancelling a construction site does not refund stone",
+    "file": "src/sim/world.ts",
+    "function": "apply (case 'demolish')",
+    "behaviour": "Stone paid for an unfinished tower, wall or keep is lost, although the other resources come back. Reproduced: tower -50, castle -350, wall -8 stone after placing and immediately cancelling; the wood is refunded.",
+    "conditions": "Place a tower, wall, castle or wonder and cancel it before completion. The computer also loses it when it gives up an unreachable site.",
+    "cause": "The refund loop lists only ['food','wood','gold']; 'stone' is missing.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 99
+  },
+  {
+    "id": "double-research",
+    "title": "The same upgrade can be paid twice from two buildings",
+    "file": "src/sim/world.ts",
+    "function": "apply (case 'research') / updateBuilding",
+    "behaviour": "The second payment disappears: no extra effect and no refund. Reproduced with Sega a due mani in two lumber camps: 160 food and 80 gold spent, one bonus received.",
+    "conditions": "Own two buildings of the same type (lumber camps, mills, mining camps, blacksmiths), start an upgrade in one, then the same in the other while the first is in progress. The panel still offers it, because it only hides techs queued in the selected building.",
+    "cause": "The 'gia' check looks only at finished techs, not at queues, although its message says 'already researched or in progress'. On completion a duplicate job is dropped without refund.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 96
+  },
+  {
+    "id": "spawn-in-sealed-pocket",
+    "title": "New units can appear in a pocket closed by trees and never get out",
+    "file": "src/sim/world.ts",
+    "function": "updateBuilding",
+    "behaviour": "A trained soldier appears in a small clearing enclosed by trees and ignores every move order, while using population. Reproduced end to end: skirmish forest medium seed 3, barracks at 52,21, spearman born at 54,24; it cannot reach the Town Centre and does not move.",
+    "conditions": "Military building whose lower side touches a wood, with an enclosed free tile near the door. About 1% of reachable barracks positions within 14 tiles of the base on small/medium forest maps, fewer on plains.",
+    "cause": "The exit tile comes from freeTilesNear(), which searches through blocked tiles and does not check that the tile connects to open ground.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 93
+  },
+  {
+    "id": "group-move-left-behind",
+    "title": "Some soldiers of a group ignore a move order when their formation slot is in a closed pocket",
+    "file": "src/sim/world.ts",
+    "function": "formation / apply (case 'move')",
+    "behaviour": "Part of the selected group stays where it was without any message. Reproduced with 12 spearmen and random reachable destinations on medium maps: at least one unit left behind in 49 of 200 orders on forest, 24 of 200 on lake, 9 of 200 on plains, 6 of 200 on river.",
+    "conditions": "Order a group to move near woods, where a free tile enclosed by trees lies close to the destination.",
+    "cause": "formation() picks slots with freeTilesNear(), which crosses obstacles; goToTile() then fails and the task becomes null, with no fallback to another reachable tile.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 92
+  },
+  {
+    "id": "placement-cancels-march",
+    "title": "Placing a building on a marching unit cancels its move or attack-move order",
+    "file": "src/sim/world.ts",
+    "function": "evict / updateUnit",
+    "behaviour": "The unit steps out of the site and stops there instead of continuing. Reproduced for both move and attack-move: ordered to x=35, spearman stops at x=23.95 with no task and no resume point.",
+    "conditions": "A solid building or wall is placed on the tile a moving unit is crossing, of either player.",
+    "cause": "evict() replaces the path and updateUnit() then empties it on leaving the blocked tile; the move branch reads an empty path as arrival and clears the task, contrary to the comment in evict().",
+    "evidence": "reproduced",
+    "severity": "low",
+    "confidence": 93
+  }
+]

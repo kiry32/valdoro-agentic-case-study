@@ -1,0 +1,98 @@
+[
+  {
+    "id": "resume-mission-freeze",
+    "title": "Resumed mission loses autoWin=false: the match freezes when the enemy Town Center falls first",
+    "file": "src/sim/world.ts",
+    "function": "World.load",
+    "behaviour": "After resuming chapter 4 or 5, destroying the enemy Town Center before the other required objective stops the whole simulation: units ignore orders, nothing progresses, no victory or defeat window appears. The mission cannot be finished.",
+    "conditions": "Campaign chapter 4 or 5: save and exit (or close the app), press Riprendi, then destroy the Town Center before the Rocca (ch. 5) or before building the Abbey (ch. 4).",
+    "cause": "World.save() writes autoWin but World.load() never restores it, so it returns to the default true. kill() then sets winner=0, after which step() and apply() do nothing, while checkEnd() in session.ts ignores world.winner in missions and still waits for the objectives.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 99
+  },
+  {
+    "id": "daily-quest-repaid",
+    "title": "Completed daily quests pay their XP again after every match of the day",
+    "file": "src/game/profile.ts",
+    "function": "record",
+    "behaviour": "Once a daily quest is complete, every later match the same day awards its XP again and lists it again in the summary. Three identical wins paid \"Vinci una partita\" +80 three times.",
+    "conditions": "Complete any daily quest, then finish more matches the same day; even a loss pays it again.",
+    "cause": "The questsOf(day).forEach loop never checks p.daily.done[i]: progress stays at the goal, so the completion branch runs on every call.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "finished-mission-saved-again",
+    "title": "Leaving the app on the mission end screen saves the finished match again; resuming repeats the win and its rewards",
+    "file": "src/game/session.ts",
+    "function": "saveNow",
+    "behaviour": "The home menu offers Riprendi for a mission already won or lost. Resuming ends it again at once and records another match: more XP, wins and quest progress (or another defeat). It can be repeated without limit: 3 resumes gave +260 XP and +1 win each.",
+    "conditions": "Finish any campaign or tutorial mission, then switch app, lock the phone or close the app while the end window is open; reopen and press Riprendi.",
+    "cause": "finish() calls clearSaved(), but the visibilitychange/pagehide handlers stay active until teardown. saveNow() only checks world.winner >= 0, which stays -1 in missions (autoWin=false); it does not check `ended`.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 97
+  },
+  {
+    "id": "medal-downgraded",
+    "title": "Replaying a chapter at a lower level replaces the better medal",
+    "file": "src/main.ts",
+    "function": "begin (progress)",
+    "behaviour": "A gold medal becomes bronze after winning the same chapter again on Facile.",
+    "conditions": "Win a campaign chapter on Difficile, then win it again on Normale or Facile.",
+    "cause": "progress() stores level+1 unconditionally in medal.<id>, without taking the maximum with the stored value, although the comment says the best one is kept.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 98
+  },
+  {
+    "id": "tally-lost-on-resume",
+    "title": "Kills, razed buildings, losses and trained units restart from zero after resuming",
+    "file": "src/game/session.ts",
+    "function": "startSession",
+    "behaviour": "The end summary, profile totals, combat XP, daily quests and feats count only what happened after the last resume. In the test 17 kills were saved and 0 credited. Conversely, losses before the save are forgotten, so \"Senza un graffio\" can be awarded wrongly.",
+    "conditions": "Play a skirmish or mission, save and exit (or close the app), resume and finish.",
+    "cause": "The save contains tally, but startSession always initialises it to { kills: 0, razed: 0, lost: 0, trained: 0 } and never reads resume.tally.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 98
+  },
+  {
+    "id": "cancel-site-popcap",
+    "title": "(Simulation, outside my area) Cancelling or losing an unfinished house lowers the population limit by 10",
+    "file": "src/sim/world.ts",
+    "function": "kill",
+    "behaviour": "The population limit drops by 10 (10 -> 0 in the test) although the unfinished house never added to it; units then stop coming out of the queue.",
+    "conditions": "Place a house and press Annulla before it is finished, or have the enemy destroy the site.",
+    "cause": "kill() subtracts BUILDINGS[kind].pop without checking done(e); discard() does check it.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 97
+  },
+  {
+    "id": "cancel-site-stone",
+    "title": "(Simulation, outside my area) Cancelling a tower, wall or castle site does not refund the stone",
+    "file": "src/sim/world.ts",
+    "function": "apply (demolish)",
+    "behaviour": "The button promises a refund, but only food, wood and gold come back: a cancelled tower loses 50 stone, a Rocca 350.",
+    "conditions": "Place a tower, wall or Rocca and press Annulla before it is finished.",
+    "cause": "The refund loop lists only food, wood and gold.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 97
+  },
+  {
+    "id": "double-research",
+    "title": "(Simulation, outside my area) The same upgrade can be bought in two buildings; the second payment is lost",
+    "file": "src/sim/world.ts",
+    "function": "apply (research) / updateBuilding",
+    "behaviour": "Both payments are taken but the upgrade applies once and nothing is refunded (100 gold spent on a 50 gold upgrade).",
+    "conditions": "Own two buildings of the same kind (e.g. two Fucine), start an upgrade in one and the same upgrade in the other before the first finishes.",
+    "cause": "research only checks p.techs, not the queues of other buildings, and panelHtml hides only what is in the selected building's queue. On completion the duplicate is dropped without a refund.",
+    "evidence": "reproduced",
+    "severity": "low",
+    "confidence": 90
+  }
+]

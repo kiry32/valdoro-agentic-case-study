@@ -1,0 +1,98 @@
+[
+  {
+    "id": "F1",
+    "title": "Resumed campaign mission freezes when the enemy town centre falls before the other objectives",
+    "file": "src/sim/world.ts",
+    "function": "World.load",
+    "behaviour": "After resuming a saved chapter 4 or 5, destroying the enemy town centre freezes the whole match: units stop, orders are ignored, no victory or defeat window appears and the remaining objective can never be completed. The match is no longer saved either.",
+    "conditions": "Start chapter 4 (or 5), save and exit or close the app, resume, then destroy the enemy town centre before reaching Age III (chapter 4) or before destroying the castle (chapter 5).",
+    "cause": "save() writes autoWin, but load() never restores it, so it returns to the default true. kill() then sets world.winner = 0, which stops step() and apply(), while the session ends missions only through objectives. Wonder victory is also wrongly enabled. Reproduced through the real menu and session code with a stubbed DOM and renderer: autoWin false before, true after resume; 300 further ticks with nothing moving and a train order ignored.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "F2",
+    "title": "A finished mission is saved again and can be resumed to collect the rewards repeatedly",
+    "file": "src/game/session.ts",
+    "function": "saveNow",
+    "behaviour": "After winning a mission the home screen offers \"Riprendi\" for that finished mission. Resuming shows victory again and grants experience and another win each time. After a defeat, the offered match is instantly lost again.",
+    "conditions": "Finish any campaign or tutorial mission and send the app to the background (or close it) while the result window is open, then use Riprendi. Repeatable.",
+    "cause": "finish() clears the save, but the visibilitychange/pagehide listeners stay active until teardown, and saveNow() only checks world.winner >= 0. In missions winner stays -1; the ended flag is not checked. Reproduced: XP 323 -> 583 -> 843 and wins 1 -> 2 -> 3 from one victory (the XP also includes F3).",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 97
+  },
+  {
+    "id": "F3",
+    "title": "Completed daily challenges pay their reward again after every match",
+    "file": "src/game/profile.ts",
+    "function": "record",
+    "behaviour": "A daily challenge already marked as done gives its full experience again at the end of every later match that day, including lost matches.",
+    "conditions": "Complete any daily challenge, then finish another match on the same day.",
+    "cause": "The loop checks progress >= goal but not whether daily.done[i] was already true; progress stays capped at the goal, so the condition holds for every later match. Reproduced with three consecutive record() calls.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "F4",
+    "title": "Replaying a chapter at a lower level downgrades its medal",
+    "file": "src/main.ts",
+    "function": "begin (progress)",
+    "behaviour": "A gold medal turns into bronze after winning the same chapter again on Easy; the better result is lost permanently.",
+    "conditions": "Win a chapter on Difficult, then win it again on Easy or Normal.",
+    "cause": "store.set writes the current level + 1 without taking the maximum with the stored medal, contrary to the comment that the best one is kept. Reproduced: medal.c4 went from 3 to 1.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 98
+  },
+  {
+    "id": "F5",
+    "title": "Match statistics restart from zero when a saved match is resumed",
+    "file": "src/game/session.ts",
+    "function": "startSession (tally)",
+    "behaviour": "Kills, razed buildings, losses and trained units from before the resume disappear from the final summary, experience, daily challenges and profile. Feats are affected too: \"Flagello\" can be missed and \"Senza un graffio\" can be given despite earlier losses.",
+    "conditions": "Play, save and exit (or have the app closed), resume and finish the match.",
+    "cause": "tally is written in SavedGame but is always initialised to zeros; resume.tally is never read, and the next autosave overwrites the stored values. Reproduced: lost 2 in the save, 0 after resume.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 98
+  },
+  {
+    "id": "F6",
+    "title": "Cancelling or losing an unfinished house lowers the population limit",
+    "file": "src/sim/world.ts",
+    "function": "kill",
+    "behaviour": "The population limit drops by 10 although the unfinished house never added anything (for example 10 becomes 0), blocking further training until extra houses are built.",
+    "conditions": "Place a house and cancel it before completion, or let the enemy destroy the construction site.",
+    "cause": "kill() subtracts the building pop without checking done(e); the limit is only increased on completion (discard() does check). Reproduced: popCap 10 -> 0.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "F7",
+    "title": "Cancelling a construction does not refund stone",
+    "file": "src/sim/world.ts",
+    "function": "apply, case 'demolish'",
+    "behaviour": "The button promises \"costruzione · rimborso\", but the stone is lost: 50 for a tower, 350 for a castle, 8 for each wall section.",
+    "conditions": "Place a tower, castle or wall and cancel it before it is finished.",
+    "cause": "The refund loop lists only food, wood and gold. Reproduced: castle 2000 -> 1650 stone, tower 1650 -> 1600, with wood fully refunded.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 98
+  },
+  {
+    "id": "F8",
+    "title": "The same upgrade can be bought twice while it is already in progress",
+    "file": "src/sim/world.ts",
+    "function": "apply, case 'research'",
+    "behaviour": "The player pays twice for one upgrade; the second research occupies the queue, then finishes with no effect and no refund.",
+    "conditions": "Own two buildings of the same type (for example two mills) and start the same upgrade in both, or tap the button twice before the panel refreshes.",
+    "cause": "Only already completed techs are checked, not those in the building queues, although the message is \"Già ricercato o in corso\". The panel hides only upgrades queued in the selected building. On completion a duplicate is silently discarded. Reproduced: three orders for plough were all accepted and paid.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 95
+  }
+]

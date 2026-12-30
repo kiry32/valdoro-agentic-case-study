@@ -1,0 +1,128 @@
+[
+ {
+  "id": "C1",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "With two lumber camps, 'saw' was paid twice (food -160, gold -80), applied once and never refunded; 'research' only checks finished techs and the panel only hides techs queued in the selected building.",
+  "severity": "medium"
+ },
+ {
+  "id": "C2",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "Cancelling an unfinished tower, wall, castle or wonder returned everything except stone (50, 8, 350, 1000 lost), because 'demolish' refunds only food, wood and gold while the button promises a refund. The AI uses the same command when it gives up a site.",
+  "severity": "medium"
+ },
+ {
+  "id": "C3",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "checkEnd accepts 'objDone[i] || o.optional'; driving the real session, chapter 5 was won at Age III once the fortress and town centre were gone.",
+  "severity": "none"
+ },
+ {
+  "id": "C4",
+  "verdict": "confirmed",
+  "evidence": "reading",
+  "reason": "begin() writes the medal with a plain store.set of the current level + 1, with no comparison to the stored value, and the menu shows that value directly; the adjacent comment says the best should be kept. Not executed.",
+  "severity": "medium"
+ },
+ {
+  "id": "C5",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "formation() uses freeTilesNear, which ignores reachability; a soldier assigned to an enclosed tile gets a null task and no event. On generated maps about 1% of sampled group moves near the base were affected (about 6% on forest), so it is occasional.",
+  "severity": "medium"
+ },
+ {
+  "id": "C6",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "record() never checks daily.done before adding quest XP: two further lost matches on the same day each paid the completed quests again, including 'Vinci una partita'.",
+  "severity": "high"
+ },
+ {
+  "id": "C7",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "The cancel case refunds TECHS[job.tech].cost as well as unit costs; a cancelled technology gave back its full cost in a test.",
+  "severity": "none"
+ },
+ {
+  "id": "C8",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "memory() includes the wave, saveNow stores it and startSession calls remember(); a wave of 18 (initial 5) was still 18 after a save and load.",
+  "severity": "none"
+ },
+ {
+  "id": "C9",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "updateBuilding spawns on the nearest free tile without checking reachability; the soldier stayed in the pocket and ignored a move order. On generated maps only about 1% of legal, builder-reachable barracks spots near the base trap units, so it is rare.",
+  "severity": "medium"
+ },
+ {
+  "id": "C10",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "farmFree treats the farm as taken while the old worker has any gather task: the second villager was left idle while the first cut wood, and was accepted once the first was stopped.",
+  "severity": "medium"
+ },
+ {
+  "id": "C11",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "With a house or a wall, from either player, placed on a moving soldier's tile, he stepped out and lost his move task well short of the destination. This applies to move orders; gather, build and attack tasks recompute their path.",
+  "severity": "low"
+ },
+ {
+  "id": "C12",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "World.load never restores autoWin (saved false, loaded true). In a resumed chapter 4, razing the enemy town centre set winner, gave no end window and stopped autosave, while the same steps without resuming worked. The last autosave before the kill survives, so the player can go back to it.",
+  "severity": "high"
+ },
+ {
+  "id": "C13",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "The streak grows when the day difference is exactly 1; simulated consecutive days gave 2, 3, 4.",
+  "severity": "none"
+ },
+ {
+  "id": "C14",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "source() skips a farm if its recorded worker is merely alive. In AI-vs-AI matches with fighting, food was often below 100 with 3 or more completed farms locked and unworked, for up to 10 minutes. Without fighting farms were still locked but food was rarely low; the link to stalled growth is inferred.",
+  "severity": "medium"
+ },
+ {
+  "id": "C15",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "startSession always starts tally at zero and never reads resume.tally; a saved tally of 3 kills became 0 in the next save after resuming. The 'Senza un graffio' effect follows from reading (it still needs 10 kills after the resume).",
+  "severity": "medium"
+ },
+ {
+  "id": "C16",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "saveNow does not check 'ended', and in missions winner stays -1: hiding the app after victory wrote a save, and resuming it twice recorded two more wins with XP. Skirmishes are not affected because winner is set.",
+  "severity": "high"
+ },
+ {
+  "id": "C17",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "checkEnd snapshots the tally before updateHud reads that frame's death event: 4 of 20 simulated town-centre wins showed 0 razed. 'More often at 2x/3x' was not seen at 3x with 60 or 30 fps, only slightly (5 of 20) at 20 fps.",
+  "severity": "low"
+ },
+ {
+  "id": "C18",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "kill() subtracts the building's population even if unfinished: cancelling a house site moved the cap from 10 to 0 and the Town Centre could not produce a villager. New houses still add 10, but the lost 10 never returns.",
+  "severity": "high"
+ }
+]

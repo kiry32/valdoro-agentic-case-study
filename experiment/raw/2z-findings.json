@@ -1,0 +1,74 @@
+[
+  {
+    "id": "G1",
+    "title": "A resumed mission forgets autoWin=false: destroying the enemy town center freezes the mission forever",
+    "file": "src/sim/world.ts",
+    "function": "World.load (used by startSession in src/game/session.ts)",
+    "behaviour": "After resuming a campaign mission, as soon as the enemy town center falls before the other mandatory objectives are done, every unit and building stops, commands are ignored, no victory or defeat window appears and autosave stops. The mission cannot be finished. The Grande Duomo 8-minute rule also becomes active again in resumed missions.",
+    "conditions": "Chapter 4 or 5: save and exit (or close the app), press Riprendi, destroy the enemy town center before reaching Age III (ch. 4) or before destroying the Rocca (ch. 5).",
+    "cause": "save() writes autoWin but load() never copies d.autoWin, so it goes back to the default true. kill() then sets winner=0; step() and apply() stop everything when winner>=0, while checkEnd() for missions only looks at the objectives.",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "G2",
+    "title": "A completed daily quest pays its reward again after every match of the day",
+    "file": "src/game/profile.ts",
+    "function": "record",
+    "behaviour": "Once a daily quest is complete, each further match that day grants its XP again (for example +200 XP every match) and lists the quest as just completed, even when the match is lost.",
+    "conditions": "Complete any daily quest, then finish other matches on the same day.",
+    "cause": "The loop tests only progress[i] >= goal, which stays true all day; it never checks p.daily.done[i] before calling add(q.xp).",
+    "evidence": "reproduced",
+    "severity": "high",
+    "confidence": 98
+  },
+  {
+    "id": "G3",
+    "title": "Replaying a chapter at a lower level downgrades its medal",
+    "file": "src/main.ts",
+    "function": "begin (progress callback)",
+    "behaviour": "A gold medal becomes silver or bronze after winning the same chapter again at a lower difficulty.",
+    "conditions": "Win a campaign chapter on Difficile, then win it again on Facile or Normale.",
+    "cause": "store.set('medal.'+id, level+1) overwrites the value without Math.max against the stored medal, although the comment says the best one is kept.",
+    "evidence": "reading",
+    "severity": "medium",
+    "confidence": 97
+  },
+  {
+    "id": "G4",
+    "title": "Match counters restart from zero after resuming a saved match",
+    "file": "src/game/session.ts",
+    "function": "startSession (tally)",
+    "behaviour": "The final summary, XP, daily quests and feats ignore kills, razed buildings, losses and trained units from before the resume. It can also wrongly award 'Senza un graffio' (fewer than 5 losses).",
+    "conditions": "Play a match, save and exit or close the app, resume and finish it. The next autosave also overwrites the saved counters with the reset ones.",
+    "cause": "saveNow stores tally in the save, but on resume tally is always initialised to zeros and resume.tally is never read.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 97
+  },
+  {
+    "id": "G5",
+    "title": "A finished mission is saved again when the app goes to background on the end screen, and can be won or lost again for more XP",
+    "file": "src/game/session.ts",
+    "function": "saveNow",
+    "behaviour": "After victory or defeat, the menu offers Riprendi for a mission that is already over. Resuming it ends it immediately and records another match, with XP, win count and history; this can be repeated.",
+    "conditions": "Finish a mission and, with the end window open, switch app or close it; then reopen and press Riprendi.",
+    "cause": "finish() clears the save, but the visibilitychange/pagehide handlers stay active and saveNow only checks world.winner>=0, which stays -1 in missions; it does not check ended.",
+    "evidence": "reproduced",
+    "severity": "medium",
+    "confidence": 95
+  },
+  {
+    "id": "G6",
+    "title": "The building that ends the match is sometimes missing from the destroyed count",
+    "file": "src/game/session.ts",
+    "function": "finish / updateHud",
+    "behaviour": "The summary can show 0 buildings destroyed right after razing the enemy town center; the daily quest and combat XP miss it too.",
+    "conditions": "Win by destroying the town center when the kill falls in the same frame as the end check (about 1 in 5 wins at 1x, more often at 2x/3x).",
+    "cause": "finish() reads tally inside the simulation loop, while death events are added to tally only later in the same frame by updateHud().",
+    "evidence": "reproduced",
+    "severity": "low",
+    "confidence": 85
+  }
+]

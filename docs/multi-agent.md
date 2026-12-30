@@ -2,6 +2,8 @@
 
 Until version 1.1.0 the recorded work since 14 December was done by one agent at a time. On 30 December 2026 I tried a small group on a real task: find defects in the published game.
 
+> **Follow-up:** this review had no single-agent baseline. A later [experiment](experiment.md) added one and measured no advantage from more agents.
+
 ## Architecture
 
 ```mermaid
@@ -70,7 +72,7 @@ The coordinator is not included.
 
 ## What this does not show
 
-- **Not that several agents beat one.** There was no single-agent run to compare with.
+- **Not that several agents beat one.** There was no single-agent run to compare with here; the later [experiment](experiment.md) found no measurable advantage.
 - **It is one run**, on one codebase: an example, not a statistic.
 - **Zero refuted is not proof of precision.** Reviewers were asked for few, reproduced findings, and all agents use the same model, so they may share blind spots.
 - Nothing in this review was tried on a phone or in a real browser.

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "C1",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "Recording one match a day for 8 consecutive days gave a streak of 1,2,3,4,5,6,7,8: record() compares day numbers and increments when they differ by exactly 1.",
+  "severity": "none"
+ },
+ {
+  "id": "C2",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "saveNow only checks world.winner, which stays -1 in missions, and ignores \"ended\": running the real session code with a stubbed screen, each background save after victory brought the mission back and gave another win and 260 XP; a defeat resumed straight into defeat. Each repeat needs backgrounding again while the result window is open, and tutorials give XP but do not add to the win counter.",
+  "severity": "high"
+ },
+ {
+  "id": "C3",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "World.load never restores autoWin (saved but not read), so it returns to true: in resumed chapters 4 and 5, destroying the enemy town centre first set winner=0, units stopped moving and no result window appeared, while the same match without resume continued. A wonder held 480 s also set the winner in a resumed mission.",
+  "severity": "high"
+ },
+ {
+  "id": "C4",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "With two lumber camps the same upgrade was paid twice (80 food and 40 gold each), applied once, and the second job was dropped with no event or refund; the panel only hides techs queued in the selected building. The player can still cancel the duplicate for a full refund as long as it is still in the queue.",
+  "severity": "medium"
+ },
+ {
+  "id": "C5",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "The cancel case refunds TECHS[job.tech].cost as well as unit costs: cancelling a queued technology restored the exact starting resources.",
+  "severity": "none"
+ },
+ {
+  "id": "C6",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "checkEnd skips objectives marked optional: chapter 5 was won at Age II as soon as the castle and town centre were gone.",
+  "severity": "none"
+ },
+ {
+  "id": "C7",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "The demolish refund loop lists only food, wood and gold: cancelling sites lost exactly 50 (tower), 8 (wall), 350 (castle) and 1000 (wonder) stone, while the other resources came back and the button says \"rimborso\".",
+  "severity": "medium"
+ },
+ {
+  "id": "C8",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "begin() writes the medal without comparing it with the stored one, despite the comment saying the best is kept: winning chapter 5 on Difficult, Normal, then Easy stored 3, 2, 1. On Normal the gold becomes silver rather than bronze.",
+  "severity": "medium"
+ },
+ {
+  "id": "C9",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "kill() subtracts the building population even for unfinished sites, although only complete() adds it: cancelling a house site took the limit from 10 to 0 and a queued villager was still blocked after 30 s. The same code serves enemy destruction and the computer player.",
+  "severity": "high"
+ },
+ {
+  "id": "C10",
+  "verdict": "refuted",
+  "evidence": "reproduced",
+  "reason": "memory() and remember() include the wave size, and the session saves and restores them: a wave grown from 5 to 10 was still 10 after a save/load round trip, with all other AI memory identical.",
+  "severity": "none"
+ },
+ {
+  "id": "C11",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "formation() picks free tiles without checking they can be reached, and a failed path leaves the unit with no task and no message: on generated maps some 12-soldier moves to reachable points left soldiers still (about 5% of sampled moves on open maps, about 20% on forest). A second order to a different point fixes it.",
+  "severity": "medium"
+ },
+ {
+  "id": "C12",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "startSession always starts the tally at zero and never reads resume.tally, although it is saved: 12 kills and 6 losses vanished after resuming, and \"Senza un graffio\" was awarded despite the 6 losses. Resources gathered, technologies, age and duration are kept.",
+  "severity": "medium"
+ },
+ {
+  "id": "C13",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "farmFree treats the farm as taken while its last worker has any gather task: with the former farmer on wood, a second villager was sent to berries, or left idle with no other food nearby, and got the farm once the first one stopped.",
+  "severity": "medium"
+ },
+ {
+  "id": "C14",
+  "verdict": "confirmed",
+  "evidence": "reproduced",
+  "reason": "record() never checks daily.done before paying: a second win and then a lost match on the same day each paid all three completed challenges again (230 XP). Only abandoned or lost matches under 20 seconds are excluded.",
+  "severity": "medium"
+ }
+]

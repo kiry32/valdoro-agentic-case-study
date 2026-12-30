@@ -1,0 +1,128 @@
+[
+ {
+  "id": "C1",
+  "file": "src/sim/world.ts",
+  "function": "apply (case 'research') / updateBuilding",
+  "behaviour": "The second payment disappears: no extra effect and no refund.",
+  "conditions": "Own two buildings of the same type (lumber camps, mills, mining camps, blacksmiths), start an upgrade in one, then the same in the other while the first is in progress. The panel still offers it, because it only hides techs queued in the selected building."
+ },
+ {
+  "id": "C2",
+  "file": "src/sim/world.ts",
+  "function": "apply (case 'demolish')",
+  "behaviour": "Stone paid for an unfinished tower, wall or keep is lost, although the other resources come back. the wood is refunded.",
+  "conditions": "Place a tower, wall, castle or wonder and cancel it before completion. The computer also loses it when it gives up an unreachable site."
+ },
+ {
+  "id": "C3",
+  "file": "src/game/missions.ts",
+  "function": "objectives of chapter 5",
+  "behaviour": "Chapter 5 cannot be won without reaching Age IV, although the objective is shown as optional.",
+  "conditions": "Destroy the fortress and the enemy town centre while still in Age III."
+ },
+ {
+  "id": "C4",
+  "file": "src/main.ts",
+  "function": "begin",
+  "behaviour": "A gold medal becomes silver or bronze after winning the same chapter again at a lower difficulty.",
+  "conditions": "Win a campaign chapter on Difficile, then win it again on Facile or Normale."
+ },
+ {
+  "id": "C5",
+  "file": "src/sim/world.ts",
+  "function": "formation / apply (case 'move')",
+  "behaviour": "Part of the selected group stays where it was without any message.",
+  "conditions": "Order a group to move near woods, where a free tile enclosed by trees lies close to the destination."
+ },
+ {
+  "id": "C6",
+  "file": "src/game/profile.ts",
+  "function": "record",
+  "behaviour": "Once a daily quest is complete, each further match that day grants its XP again (for example +200 XP every match) and lists the quest as just completed, even when the match is lost.",
+  "conditions": "Complete any daily quest, then finish other matches on the same day."
+ },
+ {
+  "id": "C7",
+  "file": "src/sim/world.ts",
+  "function": "apply, case 'cancel'",
+  "behaviour": "Cancelling a queued technology does not give its cost back: only queued units are refunded.",
+  "conditions": "Queue a technology in a building, then cancel it before it is finished."
+ },
+ {
+  "id": "C8",
+  "file": "src/sim/ai.ts",
+  "function": "memory / remember",
+  "behaviour": "After resuming a saved game the computer opponent forgets how large its attack wave had become and starts again from the initial size.",
+  "conditions": "Play a skirmish past the first attacks, save, resume."
+ },
+ {
+  "id": "C9",
+  "file": "src/sim/world.ts",
+  "function": "updateBuilding",
+  "behaviour": "A trained soldier appears in a small clearing enclosed by trees and ignores every move order, while using population. it cannot reach the Town Centre and does not move.",
+  "conditions": "Military building whose lower side touches a wood, with an enclosed free tile near the door."
+ },
+ {
+  "id": "C10",
+  "file": "src/sim/world.ts",
+  "function": "farmFree",
+  "behaviour": "A villager sent to the empty farm refuses: he goes to other food or stands idle. The farm stays unused as long as the old farmer keeps gathering anything. accepted as soon as the first one is stopped.",
+  "conditions": "Farmer on a farm; order him to a tree or gold; send another villager to that farm (also by rally point)."
+ },
+ {
+  "id": "C11",
+  "file": "src/sim/world.ts",
+  "function": "evict / updateUnit",
+  "behaviour": "The unit steps out of the site and stops there instead of continuing.",
+  "conditions": "A solid building or wall is placed on the tile a moving unit is crossing, of either player."
+ },
+ {
+  "id": "C12",
+  "file": "src/sim/world.ts",
+  "function": "World.load",
+  "behaviour": "After resuming a campaign mission, as soon as the enemy town center falls before the other mandatory objectives are done, every unit and building stops, commands are ignored, no victory or defeat window appears and autosave stops. The mission cannot be finished. The Grande Duomo 8-minute rule also becomes active again in resumed missions.",
+  "conditions": "Chapter 4 or 5: save and exit (or close the app), press Riprendi, destroy the enemy town center before reaching Age III (ch. 4) or before destroying the Rocca (ch. 5)."
+ },
+ {
+  "id": "C13",
+  "file": "src/game/profile.ts",
+  "function": "record",
+  "behaviour": "The run of consecutive days goes back to 1 every day, even if the player also played the day before.",
+  "conditions": "Play one match a day on two consecutive days."
+ },
+ {
+  "id": "C14",
+  "file": "src/sim/ai.ts",
+  "function": "update (source)",
+  "behaviour": "In long matches the computer leaves many of its farms empty while its food is near zero, so it stops growing and training.",
+  "conditions": "Long skirmish in which the computer shifts farmers to wood/gold, or its farmers retarget to other food."
+ },
+ {
+  "id": "C15",
+  "file": "src/game/session.ts",
+  "function": "startSession",
+  "behaviour": "The final summary, XP, daily quests and feats ignore kills, razed buildings, losses and trained units from before the resume. It can also wrongly award 'Senza un graffio' (fewer than 5 losses).",
+  "conditions": "Play a match, save and exit or close the app, resume and finish it. The next autosave also overwrites the saved counters with the reset ones."
+ },
+ {
+  "id": "C16",
+  "file": "src/game/session.ts",
+  "function": "saveNow",
+  "behaviour": "After victory or defeat, the menu offers Riprendi for a mission that is already over. Resuming it ends it immediately and records another match, with XP, win count and history; this can be repeated.",
+  "conditions": "Finish a mission and, with the end window open, switch app or close it; then reopen and press Riprendi."
+ },
+ {
+  "id": "C17",
+  "file": "src/game/session.ts",
+  "function": "finish / updateHud",
+  "behaviour": "The summary can show 0 buildings destroyed right after razing the enemy town center; the daily quest and combat XP miss it too.",
+  "conditions": "Win by destroying the town center when the kill falls in the same frame as the end check (about 1 in 5 wins at 1x, more often at 2x/3x)."
+ },
+ {
+  "id": "C18",
+  "file": "src/sim/world.ts",
+  "function": "kill",
+  "behaviour": "The population cap drops by 10 for a house that never added anything, for the rest of the match. afterwards the Town Centre can no longer produce a villager.",
+  "conditions": "Place a house, then cancel the site before it is finished, or let enemies destroy it while under construction. Repeatable: -10 each time. Hits the computer player too."
+ }
+]

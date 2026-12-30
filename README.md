@@ -16,6 +16,18 @@ This repository documents **how that works**, with a real piece of the game you 
 
 **I decide at both ends, the agent does the work in between.** I set the goal and nothing goes out without my yes. Normally one agent does everything; for the [review of 30 December](docs/multi-agent.md) I added two reviewers and a verifier whose job was to prove them wrong.
 
+## Did more agents help? I measured it
+
+Ten defects planted in the code, three runs each, rules written before starting:
+
+| | Planted defects found | Mean tokens |
+|---|---|---|
+| One agent | 9 of 10, every run | 226,000 |
+| Two reviewers | 9 of 10, every run | 397,000 |
+| Two reviewers + verifier | 9 of 10, every run | 598,000 |
+
+**In this test I measured no advantage from adding agents**, only a higher cost. The test was also too easy to separate the setups, and the defects were planted by the same model that looked for them. Setup, raw data, criticism received and limits: [docs/experiment.md](docs/experiment.md).
+
 ## One release, start to finish
 
 On 28 December 2026 players told me two things: soldiers did not defend buildings under attack, and maps were always the same.
@@ -56,6 +68,7 @@ Blue and red are the two players. Rotate a map by half a turn and it is identica
 - [Architecture](docs/architecture.md): why the simulation is deterministic, and what that makes possible
 - [Process](docs/process.md): who decides what, and the rules the agent follows
 - [Multi-agent review](docs/multi-agent.md): two reviewers, one verifier told to prove them wrong, 11 findings
+- [Experiment](docs/experiment.md): one agent against several, with raw data
 - [Build and release](docs/release.md): from source code to both stores
 - [Promo videos](docs/video.md): how the game is filmed and edited by scripts
 - [A real case](docs/case-defenders.md): the soldiers that would not defend
@@ -71,12 +84,14 @@ Measured on 30 December 2026.
 | Tests in this repository | 14 | yes, `npm test` |
 | Maps verified by those tests | 720 | yes, `npm test` |
 | Defects found by the multi-agent review | 11: 7 confirmed, 4 in part | method and briefs, yes |
+| Planted defects found, one agent and several | 9 of 10 in every run | yes, `node experiment/score.mjs` |
 | Version 1.1.0 public on both stores | yes | yes, store pages |
 
 ## Limits
 
 - This is applied work *with* an AI model. It does not involve training or modifying models, and is not AI research.
-- The multi-agent review is a single run, with no single-agent comparison. The fixes are ready in version 1.1.1, which is not released yet.
+- The multi-agent review of the published game is a single run. The later experiment adds a single-agent comparison, but it is exploratory: three runs, one codebase, one model.
+- The 11 defects from the review are fixed in version 1.1.1, which is not released yet. The experiment found seven more real ones, still to be fixed.
 - The checks say whether the game *works*, not whether it is *fun*. People still have to play it.
 - Performance was measured on a single Android phone.
 - The first iPhone version was sent back by Apple, which asked for more information and a video from a real device. I recorded it.
