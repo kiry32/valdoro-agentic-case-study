@@ -65,7 +65,7 @@ node tools/draw-map.ts river medium 7 # disegna una mappa nella cartella out/
 
 - È un lavoro applicato *con* un modello di AI: non comprende l'addestramento o la modifica di modelli e non è ricerca.
 - La revisione del gioco pubblicato è una sola prova. L'esperimento successivo aggiunge il confronto con un agente singolo, ma è esplorativo: tre prove, un solo codice, un solo modello.
-- Gli 11 difetti della revisione (7 confermati, 4 in parte) sono corretti nella versione 1.1.1, non ancora pubblicata. L'esperimento ne ha trovati altri sette veri, ancora da correggere.
+- Gli 11 difetti della revisione (7 confermati, 4 in parte) e i sette veri trovati durante l'esperimento sono corretti nella versione 1.1.1, pubblica su Google Play dal 30 dicembre 2026. La versione per iPhone non è ancora pubblica.
 - I controlli dicono se il gioco *funziona*, non se è *divertente*: serve ancora qualcuno che ci giochi.
 - Le prestazioni sono state misurate su un solo telefono Android.
 - La prima versione iPhone è stata rimandata indietro da Apple, che chiedeva più informazioni e un video da un dispositivo vero. L'ho registrato io.

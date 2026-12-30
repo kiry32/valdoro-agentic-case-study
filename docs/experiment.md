@@ -40,7 +40,7 @@ Recompute the table from the raw files: `node experiment/score.mjs`
 
 ## Real defects found along the way
 
-The agents also reported eight behaviours that nobody had planted. **Seven are real and present in version 1.1.1**; one is undetermined. For example, a group order near woods can leave soldiers behind, and the last destroyed building is sometimes missing from the summary. They are still to be fixed, before that version is released. The full list is in [scoring.json](../experiment/scoring.json).
+The agents also reported eight behaviours that nobody had planted. **Seven are real and were present in the 1.1.1 candidate used here**; one is undetermined. For example, a group order near woods can leave soldiers behind, and the last destroyed building is sometimes missing from the summary. All seven were fixed before 1.1.1 was released. Eight new checks cover these fixes: they fail on the old code and pass on the new one, for a total of 135. The full list is in [scoring.json](../experiment/scoring.json).
 
 There is no known total of real defects, so this number says nothing about coverage.
 

@@ -91,7 +91,7 @@ Measured on 30 December 2026.
 
 - This is applied work *with* an AI model. It does not involve training or modifying models, and is not AI research.
 - The multi-agent review of the published game is a single run. The later experiment adds a single-agent comparison, but it is exploratory: three runs, one codebase, one model.
-- The 11 defects from the review are fixed in version 1.1.1, which is not released yet. The experiment found seven more real ones, still to be fixed.
+- The 11 defects from the review and the seven real ones found during the experiment are fixed in version 1.1.1, public on Google Play since 30 December 2026. The iPhone version is not public yet.
 - The checks say whether the game *works*, not whether it is *fun*. People still have to play it.
 - Performance was measured on a single Android phone.
 - The first iPhone version was sent back by Apple, which asked for more information and a video from a real device. I recorded it.
