@@ -27,7 +27,7 @@ What this buys:
 - **Reproducible defects.** Seed and commands are enough to see the same problem again.
 - **Light online play.** Two devices would exchange commands, not the whole state, and compare fingerprints to detect a mismatch.
 
-In this repository, [`test/maps.test.ts`](../test/maps.test.ts) scans the source for forbidden functions and compares map fingerprints with recorded ones.
+In this repository, [`test/maps.test.ts`](../test/maps.test.ts) scans the source for forbidden functions and compares map fingerprints with recorded ones. The [workflow](../.github/workflows/test.yml) repeats this on Linux, Windows and macOS.
 
 ## What is real and what is reduced here
 
